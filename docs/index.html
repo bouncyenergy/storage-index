@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storage Index – market comparison | Bouncy Energy Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<script src="chart.umd.js"></script>
+<style>
+:root{--navy:#14202B;--cer:#D3165A;--bg:#F6F7F4;--card:#fff;--ink:#1d2a35;--mut:#66727d;--line:#e2e6e1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;margin:0}
+header{background:var(--navy);color:#fff;padding:18px 28px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.logo{line-height:1.05}.logo b{display:block;color:var(--cer);font:500 26px Inter,sans-serif;letter-spacing:-.3px}
+.logo span{display:block;color:#cfd6dc;font:500 12px Inter,sans-serif;letter-spacing:.3px}
+.logo i{display:block;color:#8fa0ad;font:400 11px Inter;margin-top:2px;font-style:normal}
+header h1{font-size:22px}header p{margin:2px 0 0;color:#aeb9c2;font-size:13px}
+main{max-width:1180px;margin:0 auto;padding:22px 20px 40px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:20px}
+section h2{font-size:19px;margin-bottom:4px}.sub{color:var(--mut);font-size:13.5px;margin:0 0 14px}
+.warn{background:#fdf0f4;border:1px solid #f3c3d3;color:#8a1240;border-radius:10px;padding:9px 12px;font-size:13px;margin:0 0 14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:6px 16px;font:500 13.5px Inter;color:var(--mut);cursor:pointer}
+.seg button.on{background:var(--cer);color:#fff}
+.row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.row label{font-size:13px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font:500 12.5px Inter;color:var(--mut);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th.s::after{content:" ▾";color:var(--cer)}
+td{padding:7px 10px;border-bottom:1px solid #eef1ed;text-align:right;font-variant-numeric:tabular-nums}
+td:first-child{font-weight:600}.pos{color:#1c7c4a}.neg{color:#c0392b}
+.bar{display:inline-block;height:8px;border-radius:4px;background:var(--cer);opacity:.75;vertical-align:middle;margin-right:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font:500 12.5px Inter;cursor:pointer;color:var(--ink)}
+.chip.on{border-color:transparent;color:#fff}.chip.pre{background:#f0f2ee}
+.canvas{position:relative;height:420px}
+.notes p,.notes li{font-size:13.5px;color:#34424e}.notes h3{font-size:14.5px;margin:14px 0 4px}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 36px;font-size:12.5px;color:var(--mut)}footer a{color:var(--cer)}
+.printonly{display:none}
+@page{size:A4 landscape;margin:9mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.noprint{display:none!important}}
+body.print{background:#fff;font-size:11.5px}
+body.print header{padding:10px 18px;gap:20px}body.print .logo b{font-size:20px}body.print header h1{font-size:17px}
+body.print main{padding:0;max-width:none}
+body.print section{border-radius:8px;padding:10px 14px;margin:0;break-after:page;height:186mm;overflow:hidden}
+body.print #pg1{height:auto;border:0;padding-top:6px;padding-bottom:0}body.print #pg1 .sub{display:none}
+body.print section h2{font-size:15px}body.print .sub{margin-bottom:6px}.print .warn{padding:5px 10px;font-size:11px;margin-bottom:6px}
+body.print table{font-size:10.5px}body.print td{padding:1.4px 8px}body.print th{padding:3px 8px;font-size:10.5px}body.print .bar{height:6px}
+body.print .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 14px}.print .grid3 h3{font-size:12px;margin:2px 0}
+body.print .notes{break-after:auto}body.print footer{padding:0;font-size:10.5px}
+</style>
+</head>
+<body>
+<div id="hdr"><header>
+  <div class="logo"><b>Bouncy</b><span>Energy Development</span><i>Bounce Forward</i></div>
+  <div><h1>Storage Index – market comparison</h1><p>Annualised gross revenue of a standard BESS across European power markets · monthly data</p></div>
+</header></div>
+<main>
+<section id="pg1">
+  <h2>Market comparison</h2>
+  <p class="sub">Latest month and rolling 12-month average per market. Click a column header to sort.</p>
+  <div class="warn">Note: Clean Horizon changed the index methodology in January 2026 (from marginal MW to average MW, new annualisation) and again in September 2026 (intraday). Values before and after are not directly comparable – see Methodology below.</div>
+  <div class="row noprint"><label>Duration</label><div class="seg" id="durCmp"></div></div>
+  <div style="overflow-x:auto"><table id="tbl"></table></div>
+</section>
+
+<section id="pg2">
+  <h2>Development over time</h2>
+  <p class="sub">Select markets to compare. Rolling 12M = average of the latest 12 months, which smooths out seasonality and shows the underlying trend.</p>
+  <div class="row noprint">
+    <div><label>Duration&nbsp;</label><div class="seg" id="durCh"></div></div>
+    <div><label>View&nbsp;</label><div class="seg" id="viewCh"></div></div>
+  </div>
+  <div class="chips noprint" id="presets"></div>
+  <div class="chips noprint" id="chips"></div>
+  <div class="canvas"><canvas id="chart"></canvas></div>
+</section>
+
+<section class="printonly" id="extraCharts"></section>
+
+<section class="notes">
+  <h2>Methodology & notes</h2>
+  <p class="sub">Summary of Clean Horizon's description. See the source for full and current details.</p>
+  <p>The Storage Index is the annualised gross revenue of a storage asset, based on the energy, capacity and ancillary-service prices observed in each month (monthly revenue ÷ days in month × 365). It is calculated with Clean Horizon's COSMOS simulation tool, assuming 85% round-trip efficiency, 1.5 cycles per day, 100% availability and a duration based on usable AC energy. Revenues are gross: grid fees, taxes and SOC-management costs are not included.</p>
+  <h3>Methodology breaks to keep in mind</h3>
+  <ul>
+    <li><b>January 2026:</b> the index changed from the revenue of a marginal MW to that of an average MW, taking actual market volumes and installed storage capacity into account; optimisation moved to 15-minute steps; annualisation changed (before: month × 12); French capacity-mechanism revenues removed; Portugal and Romania added; intraday revenues added.</li>
+    <li><b>September 2026:</b> intraday revenues now computed from the previous month's actual transactions; Bulgaria and the Netherlands added; Italy fully recalculated.</li>
+  </ul>
+  <p>Comparisons between markets within the same month are therefore the most reliable. Trends across the 2025/2026 boundary should be read with care.</p>
+  <p class="noprint" style="color:var(--mut);font-size:12.5px">This is a prototype, shown with source attribution. Not investment advice.</p>
+</section>
+</main>
+<footer>Source: <a href="https://www.cleanhorizon.com/battery-index/" target="_blank" rel="noopener">Clean Horizon – Storage Index</a>. Data last updated <span id="upd"></span>. Presentation and analysis © Bouncy Energy Development AB.</footer>
+
+<script src="data.js"></script>
+<script>
+const D=window.STORAGE_INDEX, M=D.months, Z=D.zones;
+const PRINT=new URLSearchParams(location.search).has("print");
+const DUR={h1:"1h",h2:"2h",h4:"4h"};
+let st={cmp:"h2",ch:"h2",view:"roll",sel:["SE3","SE4","DE","DK2"],sort:"avg12",dir:-1};
+const PAL=["#D3165A","#14202B","#1E88A8","#E69F00","#4C9F70","#7B5EA7","#B5651D","#5C7080","#C94C4C","#2F6DB5","#8AA33B","#A0527C","#3AA6A0","#D98E04","#6D4C41","#455A64","#E0629A","#1B5E4B","#8E6BBF","#C2A200","#2E7D32","#AD1457","#00838F","#EF6C00","#5E35B1","#37474F"];
+const col=c=>PAL[Z.findIndex(z=>z.code===c)%PAL.length];
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const roll=a=>a.map((_,i)=>i<11?null:avg(a.slice(i-11,i+1)));
+const fmt=x=>x==null?"–":Math.round(x).toLocaleString("sv-SE");
+document.getElementById("upd").textContent=D.updated;
+
+function seg(id,opts,cur,cb){const el=document.getElementById(id);el.innerHTML="";
+ opts.forEach(([k,l])=>{const b=document.createElement("button");b.textContent=l;b.className=k===cur()?"on":"";b.onclick=()=>{cb(k);seg(id,opts,cur,cb)};el.appendChild(b)})}
+const durOpts=Object.entries(DUR);
+
+function table(){
+ const rows=Z.map(z=>{const v=z[st.cmp],n=v.length,a12=avg(v.slice(-12)),p12=avg(v.slice(-24,-12));
+  return{code:z.code,name:z.name,last:v[n-1],avg12:a12,prev12:p12,chg:a12/p12-1,min:Math.min(...v),max:Math.max(...v)}});
+ [...rows].sort((a,b)=>b.avg12-a.avg12).forEach((r,i)=>r.rank=i+1);
+ rows.sort((a,b)=>(typeof a[st.sort]==="string"?a[st.sort].localeCompare(b[st.sort]):a[st.sort]-b[st.sort])*st.dir);
+ const mx=Math.max(...rows.map(r=>r.avg12));
+ const H=[["code","Market"],["last","Latest month ("+M[M.length-1]+")"],["avg12","Rolling 12M avg"],["prev12","Previous 12M avg"],["chg","Change"],["rank","Rank (12M)"],["min","Min"],["max","Max"]];
+ let h="<thead><tr>"+H.map(([k,l])=>`<th data-k="${k}" class="${st.sort===k?"s":""}">${l}</th>`).join("")+"</tr></thead><tbody>";
+ rows.forEach(r=>{h+=`<tr><td>${r.code}</td><td>${fmt(r.last)}</td><td><span class="bar" style="width:${Math.round(60*r.avg12/mx)}px"></span>${fmt(r.avg12)}</td><td>${fmt(r.prev12)}</td><td class="${r.chg>=0?"pos":"neg"}">${r.chg>=0?"+":""}${(r.chg*100).toFixed(0)}%</td><td>${r.rank}</td><td>${fmt(r.min)}</td><td>${fmt(r.max)}</td></tr>`});
+ const t=document.getElementById("tbl");t.innerHTML=h+"</tbody>";
+ t.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;st.dir=st.sort===k?-st.dir:(k==="code"?1:-1);st.sort=k;table()});
+}
+
+const breakLine={id:"brk",afterDraw(c){const i=M.indexOf("2026-01");if(i<0)return;const x=c.scales.x.getPixelForValue(i),{top,bottom}=c.chartArea,g=c.ctx;
+ g.save();g.strokeStyle="#D3165A";g.setLineDash([5,4]);g.lineWidth=1;g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();g.setLineDash([]);g.fillStyle="#D3165A";g.font="11px Inter";g.fillText("Methodology change Jan 2026",x+5,top+12);g.restore()}};
+function makeChart(canvas,sel,dur,view,size){
+ const labels=view==="roll"?M.slice(11):M;
+ const ds=sel.map(c=>{const z=Z.find(z=>z.code===c);const v=view==="roll"?roll(z[dur]).slice(11):z[dur];
+  return{label:c,data:v,borderColor:col(c),backgroundColor:col(c),borderWidth:2,pointRadius:0,pointHoverRadius:4,tension:.15}});
+ return new Chart(canvas,{type:"line",data:{labels,datasets:ds},plugins:[{...breakLine,afterDraw(ch){if(view==="roll"){const i=M.indexOf("2026-01")-11;const sc=ch.scales.x,x=sc.getPixelForValue(i),{top,bottom}=ch.chartArea,g=ch.ctx;g.save();g.strokeStyle="#D3165A";g.setLineDash([5,4]);g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();g.setLineDash([]);g.fillStyle="#D3165A";g.font="11px Inter";g.fillText("Methodology change Jan 2026",x+5,top+12);g.restore()}else breakLine.afterDraw(ch)}}],
+  options:{responsive:!size,maintainAspectRatio:false,animation:PRINT?false:undefined,interaction:{mode:"index",intersect:false},
+   plugins:{legend:{position:"bottom",labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmt(c.parsed.y)}`}}},
+   scales:{x:{ticks:{maxTicksLimit:12},grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:"Annualised gross revenue ("+DUR[dur]+" index)"},grid:{color:"#eceeea"}}}}});
+}
+let chart;
+function drawChart(){if(chart)chart.destroy();const cv=document.getElementById("chart");
+ if(PRINT){cv.width=1000;cv.height=470;cv.style.width="1000px";cv.style.height="470px"}
+ chart=makeChart(cv,st.sel,st.ch,st.view,PRINT?[1000,470]:null)}
+const GROUPS=[["Nordics",z=>z.group==="Nordics"],["Baltics & Poland",z=>z.group==="Baltics & Poland"],["West",z=>z.group==="West"],["East & Iberia",z=>z.group==="East & Iberia"],["Italy",z=>z.group==="Italy"],["Clear",()=>false]];
+function chips(){
+ const p=document.getElementById("presets");p.innerHTML="";
+ GROUPS.forEach(([l,f])=>{const b=document.createElement("button");b.className="chip pre";b.textContent=l;b.onclick=()=>{st.sel=Z.filter(f).map(z=>z.code);chips();drawChart()};p.appendChild(b)});
+ const c=document.getElementById("chips");c.innerHTML="";
+ Z.forEach(z=>{const on=st.sel.includes(z.code),b=document.createElement("button");b.className="chip"+(on?" on":"");b.textContent=z.code;if(on)b.style.background=col(z.code);
+  b.onclick=()=>{st.sel=on?st.sel.filter(x=>x!==z.code):[...st.sel,z.code];chips();drawChart()};c.appendChild(b)});
+}
+seg("durCmp",durOpts,()=>st.cmp,k=>{st.cmp=k;table()});
+seg("durCh",durOpts,()=>st.ch,k=>{st.ch=k;drawChart()});
+seg("viewCh",[["roll","Rolling 12M"],["month","Monthly"]],()=>st.view,k=>{st.view=k;drawChart()});
+table();chips();drawChart();
+if(PRINT){
+ document.body.classList.add("print");
+ document.querySelector("#pg1").prepend(document.getElementById("hdr"));
+ document.querySelector("#pg2 .canvas").style.height="480px";
+ const ex=document.getElementById("extraCharts");ex.style.display="block";ex.id="pg3";
+ ex.innerHTML="<h2>Rolling 12M by market group (2h index)</h2><p class='sub'>Dashed line = methodology change Jan 2026.</p><div class='grid3' id='g3'></div>";
+ const g3=ex.querySelector("#g3");
+ ["Nordics","Baltics & Poland","West","East & Iberia","Italy"].forEach(g=>{const w=document.createElement("div");const h=document.createElement("h3");h.textContent=g;const cv=document.createElement("canvas");cv.width=330;cv.height=235;cv.style.width="330px";cv.style.height="235px";w.append(h,cv);g3.appendChild(w);makeChart(cv,Z.filter(z=>z.group===g).map(z=>z.code),"h2","roll",[330,235])});
+ document.querySelector("main").insertBefore(ex,document.querySelector(".notes"));
+}
+</script>
+</body>
+</html>
