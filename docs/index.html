@@ -52,6 +52,7 @@ body.print section h2{font-size:15px}body.print .sub{margin-bottom:6px}.print .w
 body.print table{font-size:10.5px}body.print td{padding:1.4px 8px}body.print th{padding:3px 8px;font-size:10.5px}body.print .bar{height:6px}
 body.print .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 14px}.print .grid3 h3{font-size:12px;margin:2px 0}
 body.print .notes{break-after:auto}body.print footer{padding:0;font-size:10.5px}
+.warn.top{margin:0 0 18px;font-size:13.5px}body.print .warn.top{margin:0 0 8px;font-size:11px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -61,6 +62,7 @@ body.print .notes{break-after:auto}body.print footer{padding:0;font-size:10.5px}
   <a class="src" href="https://www.cleanhorizon.com/battery-index/" target="_blank" rel="noopener"><small>Data source</small><b>Clean Horizon</b><em>Storage Index ↗</em></a>
   </header></div>
 <main>
+<div class="warn top" id="note"><b>Please note:</b> Clean Horizon changed its index methodology in January and September 2026, so values before and after those dates are not directly comparable.<a href="#fn" style="color:inherit;font-weight:600;text-decoration:none"> *</a> Comparisons between markets within the same month are the most reliable.</div>
 <section id="pg2">
   <h2>Development over time</h2>
   <p class="sub">Select markets to compare. Rolling 12M = average of the latest 12 months, which smooths out seasonality and shows the underlying trend. The dashed line marks the January 2026 methodology change.</p>
@@ -76,7 +78,6 @@ body.print .notes{break-after:auto}body.print footer{padding:0;font-size:10.5px}
 <section id="pg1">
   <h2>Market comparison</h2>
   <p class="sub">Latest month and rolling 12-month average per market. Click a column header to sort.</p>
-  <div class="warn">Note: Clean Horizon changed the index methodology in January 2026 (from marginal MW to average MW, new annualisation) and again in September 2026 (intraday). Values before and after are not directly comparable – see Methodology below.</div>
   <div class="row noprint"><label>Duration</label><div class="seg" id="durCmp"></div></div>
   <div style="overflow-x:auto"><table id="tbl"></table></div>
 </section>
@@ -87,12 +88,12 @@ body.print .notes{break-after:auto}body.print footer{padding:0;font-size:10.5px}
   <h2>Methodology & notes</h2>
   <p class="sub">Summary of Clean Horizon's description. See the source for full and current details.</p>
   <p>The Storage Index is the annualised gross revenue of a storage asset, based on the energy, capacity and ancillary-service prices observed in each month (monthly revenue ÷ days in month × 365). It is calculated with Clean Horizon's COSMOS simulation tool, assuming 85% round-trip efficiency, 1.5 cycles per day, 100% availability and a duration based on usable AC energy. Revenues are gross: grid fees, taxes and SOC-management costs are not included.</p>
-  <h3>Methodology breaks to keep in mind</h3>
+  <h3 id="fn">* Footnote: methodology changes by Clean Horizon</h3>
   <ul>
     <li><b>January 2026:</b> the index changed from the revenue of a marginal MW to that of an average MW, taking actual market volumes and installed storage capacity into account; optimisation moved to 15-minute steps; annualisation changed (before: month × 12); French capacity-mechanism revenues removed; Portugal and Romania added; intraday revenues added.</li>
     <li><b>September 2026:</b> intraday revenues now computed from the previous month's actual transactions; Bulgaria and the Netherlands added; Italy fully recalculated.</li>
   </ul>
-  <p>Comparisons between markets within the same month are therefore the most reliable. Trends across the 2025/2026 boundary should be read with care.</p>
+  <p>Comparisons between markets within the same month are therefore the most reliable. Trends across the 2025/2026 boundary (dashed line in the chart) should be read with care.</p>
   <p class="noprint" style="color:var(--mut);font-size:12.5px">This is a prototype, shown with source attribution. Not investment advice.</p>
 </section>
 </main>
@@ -131,12 +132,12 @@ function table(){
 }
 
 const breakLine={id:"brk",afterDraw(c){const i=M.indexOf("2026-01");if(i<0)return;const x=c.scales.x.getPixelForValue(i),{top,bottom}=c.chartArea,g=c.ctx;
- g.save();g.strokeStyle="#D3165A";g.setLineDash([5,4]);g.lineWidth=1;g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();g.setLineDash([]);g.fillStyle="#D3165A";g.font="11px Inter";g.fillText("Methodology change Jan 2026",x+5,top+12);g.restore()}};
+ g.save();g.strokeStyle="#D3165A";g.setLineDash([5,4]);g.lineWidth=1;g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();g.setLineDash([]);g.fillStyle="#D3165A";g.font="11px Inter";g.fillText("Methodology change Jan 2026 *",x+5,top+12);g.restore()}};
 function makeChart(canvas,sel,dur,view,size){
  const labels=view==="roll"?M.slice(11):M;
  const ds=sel.map(c=>{const z=Z.find(z=>z.code===c);const v=view==="roll"?roll(z[dur]).slice(11):z[dur];
   return{label:c,data:v,borderColor:col(c),backgroundColor:col(c),borderWidth:2,pointRadius:0,pointHoverRadius:4,tension:.15}});
- return new Chart(canvas,{type:"line",data:{labels,datasets:ds},plugins:[{...breakLine,afterDraw(ch){if(view==="roll"){const i=M.indexOf("2026-01")-11;const sc=ch.scales.x,x=sc.getPixelForValue(i),{top,bottom}=ch.chartArea,g=ch.ctx;g.save();g.strokeStyle="#D3165A";g.setLineDash([5,4]);g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();g.setLineDash([]);g.fillStyle="#D3165A";g.font="11px Inter";g.fillText("Methodology change Jan 2026",x+5,top+12);g.restore()}else breakLine.afterDraw(ch)}}],
+ return new Chart(canvas,{type:"line",data:{labels,datasets:ds},plugins:[{...breakLine,afterDraw(ch){if(view==="roll"){const i=M.indexOf("2026-01")-11;const sc=ch.scales.x,x=sc.getPixelForValue(i),{top,bottom}=ch.chartArea,g=ch.ctx;g.save();g.strokeStyle="#D3165A";g.setLineDash([5,4]);g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();g.setLineDash([]);g.fillStyle="#D3165A";g.font="11px Inter";g.fillText("Methodology change Jan 2026 *",x+5,top+12);g.restore()}else breakLine.afterDraw(ch)}}],
   options:{responsive:!size,maintainAspectRatio:false,animation:PRINT?false:undefined,interaction:{mode:"index",intersect:false},
    plugins:{legend:{position:"bottom",labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmt(c.parsed.y)}`}}},
    scales:{x:{ticks:{maxTicksLimit:12},grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:"Annualised gross revenue ("+DUR[dur]+" index)"},grid:{color:"#eceeea"}}}}});
@@ -159,7 +160,7 @@ seg("viewCh",[["roll","Rolling 12M"],["month","Monthly"]],()=>st.view,k=>{st.vie
 table();chips();drawChart();
 if(PRINT){
  document.body.classList.add("print");
- document.querySelector("#pg2").prepend(document.getElementById("hdr"));
+ const pg2=document.querySelector("#pg2");pg2.prepend(document.getElementById("hdr"));pg2.insertBefore(document.getElementById("note"),pg2.children[1]);
  document.querySelector("#pg2 .canvas").style.height="470px";
  const ex=document.getElementById("extraCharts");ex.style.display="block";ex.id="pg3";
  ex.innerHTML="<h2>Rolling 12M by market group (2h index)</h2><p class='sub'>Dashed line = methodology change Jan 2026.</p><div class='grid3' id='g3'></div>";
