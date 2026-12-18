@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Storage Index – market comparison | Bouncy Energy Development</title>
+<title>Clean Horizon Storage Index – market comparison | Bouncy Energy Development</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <script src="chart.umd.js"></script>
@@ -16,6 +16,9 @@ header{background:var(--navy);color:#fff;padding:18px 28px;display:flex;align-it
 .logo{line-height:1.05}.logo b{display:block;color:var(--cer);font:500 26px Inter,sans-serif;letter-spacing:-.3px}
 .logo span{display:block;color:#cfd6dc;font:500 12px Inter,sans-serif;letter-spacing:.3px}
 .logo i{display:block;color:#8fa0ad;font:400 11px Inter;margin-top:2px;font-style:normal}
+.src{margin-left:auto;text-decoration:none;border:1px solid #3a4b5a;border-radius:12px;padding:7px 14px;display:block;line-height:1.2;color:#fff}
+.src small{display:block;color:#8fa0ad;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase}.src b{font:600 16px "Space Grotesk",Inter,sans-serif}.src em{display:block;font-style:normal;color:#cfd6dc;font-size:11.5px}
+.src:hover{border-color:var(--cer)}
 header h1{font-size:22px}header p{margin:2px 0 0;color:#aeb9c2;font-size:13px}
 main{max-width:1180px;margin:0 auto;padding:22px 20px 40px}
 section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:20px}
@@ -41,7 +44,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 36px;font-size:12.5px;color
 @page{size:A4 landscape;margin:9mm}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.noprint{display:none!important}}
 body.print{background:#fff;font-size:11.5px}
-body.print header{padding:10px 18px;gap:20px}body.print .logo b{font-size:20px}body.print header h1{font-size:17px}
+body.print header{padding:10px 18px;gap:16px;flex-wrap:nowrap}body.print header p{font-size:10.5px}body.print .src{padding:5px 10px}body.print .src b{font-size:14px}body.print .logo b{font-size:20px}body.print header h1{font-size:17px}
 body.print main{padding:0;max-width:none}
 body.print section{border-radius:8px;padding:10px 14px;margin:0;break-after:page;height:186mm;overflow:hidden}
 body.print #pg2{height:auto;border:0;padding:0}body.print #pg2 .sub{margin-top:8px}
@@ -54,8 +57,9 @@ body.print .notes{break-after:auto}body.print footer{padding:0;font-size:10.5px}
 <body>
 <div id="hdr"><header>
   <div class="logo"><b>Bouncy</b><span>Energy Development</span><i>Bounce Forward</i></div>
-  <div><h1>Storage Index – market comparison</h1><p>Annualised gross revenue of a standard BESS across European power markets · monthly data</p></div>
-</header></div>
+  <div><h1>Clean Horizon Storage Index – market comparison</h1><p>Annualised gross revenue of a standard BESS across European power markets · monthly data · analysis by Bouncy Energy Development</p></div>
+  <a class="src" href="https://www.cleanhorizon.com/battery-index/" target="_blank" rel="noopener"><small>Data source</small><b>Clean Horizon</b><em>Storage Index ↗</em></a>
+  </header></div>
 <main>
 <section id="pg2">
   <h2>Development over time</h2>
@@ -92,7 +96,7 @@ body.print .notes{break-after:auto}body.print footer{padding:0;font-size:10.5px}
   <p class="noprint" style="color:var(--mut);font-size:12.5px">This is a prototype, shown with source attribution. Not investment advice.</p>
 </section>
 </main>
-<footer>Source: <a href="https://www.cleanhorizon.com/battery-index/" target="_blank" rel="noopener">Clean Horizon – Storage Index</a>. Data last updated <span id="upd"></span>. Presentation and analysis © Bouncy Energy Development AB.</footer>
+<footer><b>Source: <a href="https://www.cleanhorizon.com/battery-index/" target="_blank" rel="noopener">Clean Horizon – Storage Index</a></b>. Data last updated <span id="upd"></span>. Presentation and analysis © Bouncy Energy Development AB.</footer>
 
 <script src="data.js"></script>
 <script>
