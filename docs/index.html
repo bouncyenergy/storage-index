@@ -44,7 +44,7 @@ body.print{background:#fff;font-size:11.5px}
 body.print header{padding:10px 18px;gap:20px}body.print .logo b{font-size:20px}body.print header h1{font-size:17px}
 body.print main{padding:0;max-width:none}
 body.print section{border-radius:8px;padding:10px 14px;margin:0;break-after:page;height:186mm;overflow:hidden}
-body.print #pg1{height:auto;border:0;padding-top:6px;padding-bottom:0}body.print #pg1 .sub{display:none}
+body.print #pg2{height:auto;border:0;padding:0}body.print #pg2 .sub{margin-top:8px}
 body.print section h2{font-size:15px}body.print .sub{margin-bottom:6px}.print .warn{padding:5px 10px;font-size:11px;margin-bottom:6px}
 body.print table{font-size:10.5px}body.print td{padding:1.4px 8px}body.print th{padding:3px 8px;font-size:10.5px}body.print .bar{height:6px}
 body.print .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 14px}.print .grid3 h3{font-size:12px;margin:2px 0}
@@ -57,17 +57,9 @@ body.print .notes{break-after:auto}body.print footer{padding:0;font-size:10.5px}
   <div><h1>Storage Index – market comparison</h1><p>Annualised gross revenue of a standard BESS across European power markets · monthly data</p></div>
 </header></div>
 <main>
-<section id="pg1">
-  <h2>Market comparison</h2>
-  <p class="sub">Latest month and rolling 12-month average per market. Click a column header to sort.</p>
-  <div class="warn">Note: Clean Horizon changed the index methodology in January 2026 (from marginal MW to average MW, new annualisation) and again in September 2026 (intraday). Values before and after are not directly comparable – see Methodology below.</div>
-  <div class="row noprint"><label>Duration</label><div class="seg" id="durCmp"></div></div>
-  <div style="overflow-x:auto"><table id="tbl"></table></div>
-</section>
-
 <section id="pg2">
   <h2>Development over time</h2>
-  <p class="sub">Select markets to compare. Rolling 12M = average of the latest 12 months, which smooths out seasonality and shows the underlying trend.</p>
+  <p class="sub">Select markets to compare. Rolling 12M = average of the latest 12 months, which smooths out seasonality and shows the underlying trend. The dashed line marks the January 2026 methodology change.</p>
   <div class="row noprint">
     <div><label>Duration&nbsp;</label><div class="seg" id="durCh"></div></div>
     <div><label>View&nbsp;</label><div class="seg" id="viewCh"></div></div>
@@ -75,6 +67,14 @@ body.print .notes{break-after:auto}body.print footer{padding:0;font-size:10.5px}
   <div class="chips noprint" id="presets"></div>
   <div class="chips noprint" id="chips"></div>
   <div class="canvas"><canvas id="chart"></canvas></div>
+</section>
+
+<section id="pg1">
+  <h2>Market comparison</h2>
+  <p class="sub">Latest month and rolling 12-month average per market. Click a column header to sort.</p>
+  <div class="warn">Note: Clean Horizon changed the index methodology in January 2026 (from marginal MW to average MW, new annualisation) and again in September 2026 (intraday). Values before and after are not directly comparable – see Methodology below.</div>
+  <div class="row noprint"><label>Duration</label><div class="seg" id="durCmp"></div></div>
+  <div style="overflow-x:auto"><table id="tbl"></table></div>
 </section>
 
 <section class="printonly" id="extraCharts"></section>
@@ -100,8 +100,10 @@ const D=window.STORAGE_INDEX, M=D.months, Z=D.zones;
 const PRINT=new URLSearchParams(location.search).has("print");
 const DUR={h1:"1h",h2:"2h",h4:"4h"};
 let st={cmp:"h2",ch:"h2",view:"roll",sel:["SE3","SE4","DE","DK2"],sort:"avg12",dir:-1};
-const PAL=["#D3165A","#14202B","#1E88A8","#E69F00","#4C9F70","#7B5EA7","#B5651D","#5C7080","#C94C4C","#2F6DB5","#8AA33B","#A0527C","#3AA6A0","#D98E04","#6D4C41","#455A64","#E0629A","#1B5E4B","#8E6BBF","#C2A200","#2E7D32","#AD1457","#00838F","#EF6C00","#5E35B1","#37474F"];
-const col=c=>PAL[Z.findIndex(z=>z.code===c)%PAL.length];
+const ZC={SE1:"#1b4f72",SE2:"#2e86c1",SE3:"#16a085",SE4:"#7dcea0",FI:"#8e44ad",DK1:"#e67e22",DK2:"#f1c40f",DE:"#566573",
+ BE:"#d81b60",FR:"#2c3e50",NL:"#00acc1",EE:"#922b21",LV:"#cd6155",LT:"#ec7063",PL:"#795548",ES:"#f39c12",PT:"#7cb342",BG:"#884ea0",RO:"#5c6bc0",
+ "IT CALA":"#6e2c00","IT CNOR":"#a04000","IT CSUD":"#ca6f1e","IT NORD":"#dc7633","IT SARD":"#eb984e","IT SICI":"#b9770e","IT SUD":"#7e5109"};
+const col=c=>ZC[c]||"#5c7080";
 const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
 const roll=a=>a.map((_,i)=>i<11?null:avg(a.slice(i-11,i+1)));
 const fmt=x=>x==null?"–":Math.round(x).toLocaleString("sv-SE");
@@ -153,13 +155,13 @@ seg("viewCh",[["roll","Rolling 12M"],["month","Monthly"]],()=>st.view,k=>{st.vie
 table();chips();drawChart();
 if(PRINT){
  document.body.classList.add("print");
- document.querySelector("#pg1").prepend(document.getElementById("hdr"));
- document.querySelector("#pg2 .canvas").style.height="480px";
+ document.querySelector("#pg2").prepend(document.getElementById("hdr"));
+ document.querySelector("#pg2 .canvas").style.height="470px";
  const ex=document.getElementById("extraCharts");ex.style.display="block";ex.id="pg3";
  ex.innerHTML="<h2>Rolling 12M by market group (2h index)</h2><p class='sub'>Dashed line = methodology change Jan 2026.</p><div class='grid3' id='g3'></div>";
  const g3=ex.querySelector("#g3");
  ["Nordics","Baltics & Poland","West","East & Iberia","Italy"].forEach(g=>{const w=document.createElement("div");const h=document.createElement("h3");h.textContent=g;const cv=document.createElement("canvas");cv.width=330;cv.height=235;cv.style.width="330px";cv.style.height="235px";w.append(h,cv);g3.appendChild(w);makeChart(cv,Z.filter(z=>z.group===g).map(z=>z.code),"h2","roll",[330,235])});
- document.querySelector("main").insertBefore(ex,document.querySelector(".notes"));
+ document.querySelector("main").insertBefore(ex,document.querySelector("#pg1"));
 }
 </script>
 </body>
