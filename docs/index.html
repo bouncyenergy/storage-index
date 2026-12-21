@@ -53,9 +53,17 @@ body.print table{font-size:10.5px}body.print td{padding:1.4px 8px}body.print th{
 body.print .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 14px}.print .grid3 h3{font-size:12px;margin:2px 0}
 body.print .notes{break-after:auto}body.print footer{padding:0;font-size:10.5px}
 .warn.top{margin:0 0 18px;font-size:13.5px}body.print .warn.top{margin:0 0 8px;font-size:11px;border-radius:6px}
+.xnav{background:#fff;border-bottom:1px solid #dfe3e6}
+.xnav-in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:6px;overflow-x:auto;white-space:nowrap}
+.xnav a{display:inline-block;padding:11px 14px;font:600 14px/1.2 Inter,system-ui,sans-serif;color:#14202B;text-decoration:none;border-bottom:3px solid transparent}
+.xnav a:hover{color:#D3165A}
+.xnav a[aria-current="page"]{border-bottom-color:#D3165A}
+.xnav .home{color:#5b6770;font-weight:500;margin-right:10px}
 </style>
 </head>
 <body>
+<nav class="xnav" aria-label="Market insights"><div class="xnav-in"><a class="home" href="https://bouncyenergy.com/">&larr; bouncyenergy.com</a><a href="https://bouncyenergy.github.io/bouncy-data/">Electricity market</a><a href="https://bouncyenergy.github.io/storage-index/" aria-current="page">BESS revenue index</a><a href="https://bouncyenergy.github.io/ancillary-services/">Balancing markets Sweden</a></div></nav>
+
 <div id="hdr"><header>
   <div class="logo"><b>Bouncy</b><span>Energy Development</span><i>Bounce Forward</i></div>
   <div><h1>BESS revenue index – market comparison</h1><p>Annualised gross revenue of a standard BESS across European power markets · monthly data · analysis by Bouncy Energy Development</p></div>
